@@ -1,0 +1,14 @@
+name: callee
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  child:
+    name: child
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print non-secret runner environment
+        shell: bash
+        run: |
+          env | sort | grep -E '^(GITHUB|RUNNER)_' | grep -Ev 'TOKEN|SECRET|PASSWORD|KEY' || true
